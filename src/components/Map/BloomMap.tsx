@@ -119,6 +119,11 @@ const BloomMap: React.FC<BloomMapProps> = ({
       <MapContainer
         center={MAP_CENTER}
         zoom={MAP_ZOOM}
+        minZoom={3}
+        maxBounds={[
+    [-90, -180], // Southwest corner of the world
+    [90, 180]    // Northeast corner of the world
+  ]}
         style={{ height: '100%', width: '100%' }}
         className={`z-10 ${userRegion.isDrawing ? 'cursor-crosshair' : ''}`}
         dragging={!userRegion.isDrawing}
@@ -131,6 +136,7 @@ const BloomMap: React.FC<BloomMapProps> = ({
         <TileLayer
           url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
           attribution='&copy; <a href="https://carto.com/attributions">CARTO</a>'
+          noWrap={true}
         />
         
         {/* Region drawing handler */}
